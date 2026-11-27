@@ -10,7 +10,7 @@ URL final: `https://lp.smartx.com.br/leitores-rfid` (canonical, sitemap e robots
 
 `index.html`: página única e autocontida (HTML, CSS e JS inline). Única dependência externa: Google Fonts (Plus Jakarta Sans). Sem menu de navegação, sem botão de WhatsApp e sem formulário próprio.
 
-Seções: topo (H1 + 3 pontos + selos + 3 modelos) · números e logos de clientes (carrossel) · equipamentos (4 linhas com os 8 modelos) · tabela "qual leitor usar" (8) · frase de autoridade + custos da contagem manual · aplicações (4) · como funciona (4 passos) + dados que o cliente pode enviar (6) · segmentos (8) · diferenciais (5) · perguntas frequentes (8, com FAQPage no JSON-LD) · faixa de CTA · cotação.
+Seções: topo (H1 + selos; coletor com fundo transparente e ondas RFID em SVG; 3 modelos) · números e logos de clientes (carrossel) · equipamentos (4 linhas com os 8 modelos) · tabela "qual leitor usar" (8) · frase de autoridade + custos da contagem manual · aplicações (4) · como funciona (4 passos) + dados que o cliente pode enviar (6) · segmentos (8) · diferenciais (5) · perguntas frequentes (8, com FAQPage no JSON-LD) · faixa de CTA · cotação.
 
 ## Oferta (8 itens em 4 grupos)
 
@@ -43,7 +43,7 @@ Tokens **provisórios** (grafite + âmbar do "X" do logo) no `:root`, iguais aos
 | Arquivo | Onde | Situação |
 |---|---|---|
 | `aplicacao-inventario-estoque.webp`, `aplicacao-inventario-patrimonial.webp`, `aplicacao-localizacao.webp`, `aplicacao-gravacao.webp` (1200×900) | cards de aplicação | **pendentes** — entram sozinhas quando o arquivo existir em `assets/`; suba as 4 juntas para os cards ficarem iguais |
-| Banner de topo com o equipamento em uso | topo | hoje o topo usa a foto de produto do X1128 |
+| Topo | `hero-coletor-rfid-transparente.webp` e `leitores/*-transparente.webp` | fotos do site com o fundo branco removido (para o fundo escuro do topo) |
 
 ## Pendências
 

@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preload" as="image" href="assets/hero-coletor-rfid.webp">
+<link rel="preload" as="image" href="assets/hero-coletor-rfid-transparente.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -135,53 +135,47 @@ ul,ol{margin:0;padding:0;list-style:none}
 /* ---------- Header (sem menu de navegação) ---------- */
 .site-header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .25s,box-shadow .25s}
 .site-header.scrolled{border-color:var(--line);box-shadow:0 8px 24px -18px rgba(14,16,19,.35)}
-.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{width:150px}
-.nav-side{display:flex;align-items:center;gap:18px}
-.nav-tag{display:none;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--muted)}
-.nav-tag .ico{width:18px;height:18px;color:var(--amber-600)}
+.nav{height:clamp(64px,5vw,84px);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{width:clamp(130px,10.4vw,172px)}
+.nav-side{display:flex;align-items:center;gap:clamp(18px,2.2vw,40px)}
+.nav-tag{display:none;align-items:center;gap:10px;font-size:clamp(13.5px,1.05vw,17px);font-weight:600;color:var(--muted)}
+.nav-tag .ico{width:20px;height:20px;color:var(--amber-600)}
+.nav .btn{min-height:clamp(42px,3.1vw,52px);padding:0 clamp(16px,1.7vw,28px);font-size:clamp(14px,1.1vw,18px);border-radius:10px}
 @media (min-width:900px){.nav-tag{display:inline-flex}}
 @media (max-width:480px){.brand{width:124px}.nav .btn{padding:0 14px}}
 
 /* ---------- Hero ---------- */
-.hero{padding:12px 12px 0}
-.hero-card{position:relative;max-width:1568px;margin:0 auto;border-radius:var(--r-xl);overflow:hidden;background:var(--ink-900);isolation:isolate}
-.hero-card::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.2px) 0 0/22px 22px}
-.hero-card::after{content:"";position:absolute;z-index:-1;right:-10%;top:-20%;width:60%;height:120%;background:radial-gradient(closest-side,rgba(245,164,12,.16),transparent);pointer-events:none}
-.hero-inner{width:min(1400px,100% - 2*clamp(20px,4.5vw,72px));margin-inline:auto;padding:clamp(44px,6vw,80px) 0;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(36px,5vw,80px);align-items:center}
-.hero-copy{max-width:600px;color:#c9ccd2}
-.hero h1{margin:20px 0 20px;font-size:clamp(34px,4vw,56px);line-height:1.05;letter-spacing:-.035em;color:#fff}
+.wide{width:min(1480px,100% - 2*clamp(16px,5.8vw,96px));margin-inline:auto}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:#131315;color:#c9ccd2}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(48% 62% at 74% 44%,rgba(245,164,12,.12),transparent 70%),radial-gradient(90% 80% at 20% 0%,#202125,transparent 70%)}
+.hero-inner{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,3vw,56px);align-items:center;padding:clamp(32px,2.8vw,48px) 0 clamp(44px,4.4vw,76px)}
+.hero-copy{max-width:800px}
+.hero .eyebrow{gap:clamp(12px,1.3vw,22px);font-size:clamp(12px,1.05vw,17.5px);letter-spacing:.12em}
+.hero .eyebrow::before{width:clamp(28px,2.8vw,46px)}
+.hero h1{margin:clamp(18px,2vw,30px) 0 clamp(16px,1.6vw,26px);font-size:clamp(36px,3.9vw,62px);line-height:1.07;letter-spacing:-.018em;color:#fff;text-wrap:wrap}
 .hero h1 .accent{color:var(--amber-500)}
-.hero-lead{font-size:clamp(16px,1.25vw,18.5px);line-height:1.65;color:#b9bdc5}
-.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.hero-points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:36px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12)}
-.hero-points li{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.35;color:#a7acb5}
-.hero-points .ico{width:26px;height:26px;color:var(--amber-500);stroke-width:1.6}
-.hero-points b{display:block;font-size:14.5px;font-weight:700;letter-spacing:-.01em;color:#fff}
-.seals{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:22px}
-.seal{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border:1px solid rgba(255,255,255,.14);border-radius:999px;font-size:12.5px;font-weight:700;color:#dfe1e5;background:rgba(255,255,255,.04)}
-.seal .ico{width:15px;height:15px;color:var(--amber-500);stroke-width:2.2}
-.hero-visual{position:relative}
-.hero-figure{position:relative}
-.hero-stage{position:relative;aspect-ratio:1/1;max-height:500px;width:100%;border-radius:var(--r-lg);overflow:hidden;background:#fff;box-shadow:0 40px 80px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.06)}
-.hero-stage::before{content:"";position:absolute;inset:0;background:var(--dots);opacity:.7;-webkit-mask-image:radial-gradient(closest-side,transparent 55%,#000);mask-image:radial-gradient(closest-side,transparent 55%,#000)}
-.hero-stage img{position:relative;width:100%;height:100%;object-fit:contain}
-.scan{position:absolute;left:10%;right:10%;top:42%;height:2px;background:linear-gradient(90deg,transparent,var(--amber-500),transparent);box-shadow:0 0 18px 3px rgba(245,164,12,.5);animation:scan 3.6s var(--ease) infinite;z-index:1}
-@keyframes scan{0%,100%{transform:translateY(-80px);opacity:.25}50%{transform:translateY(90px);opacity:1}}
-.read-card{position:absolute;left:-18px;bottom:28px;z-index:2;display:flex;align-items:center;gap:12px;padding:14px 18px 14px 14px;border-radius:14px;background:#fff;color:var(--ink);box-shadow:0 24px 44px -18px rgba(0,0,0,.55),0 0 0 1px rgba(14,16,19,.06)}
-.read-card .dot{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--amber-100);color:var(--amber-700)}
-.read-card .dot .ico{width:22px;height:22px;stroke-width:2}
-.read-card b{display:block;font-size:14.5px;line-height:1.25}
-.read-card span{font-size:12.5px;color:var(--muted)}
-.read-card.r2{left:auto;right:-14px;top:26px;bottom:auto}
-.read-card.r2 .dot{background:#e4f3ea;color:var(--green-600)}
-.hero-models{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
-.hero-models a{display:flex;flex-direction:column;align-items:center;gap:7px;height:100%;padding:8px 8px 10px;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(255,255,255,.04);font-size:12.5px;font-weight:700;color:#dfe1e5;text-align:center;line-height:1.2;transition:border-color .2s,background-color .2s,transform .25s var(--ease)}
-.hero-models a:hover{border-color:rgba(245,164,12,.6);transform:translateY(-2px)}
-.hero-models img{width:100%;aspect-ratio:1/1;object-fit:contain;border-radius:9px;background:#fff}
-.hero-models .more a{justify-content:center;gap:2px;background:var(--amber-500);border-color:var(--amber-500);color:var(--ink-950)}
-.hero-models .more a:hover{background:#ffb424}
-.hero-models .more b{font-size:clamp(28px,2.6vw,36px);line-height:1;font-weight:800;letter-spacing:-.04em}
+.hero-lead{max-width:23em;font-size:clamp(17px,1.6vw,27px);line-height:1.35;color:#c4c7cd}
+.hero-actions{display:flex;flex-wrap:wrap;gap:clamp(12px,1.8vw,30px);margin-top:clamp(28px,3.2vw,54px)}
+.btn-lg{min-height:clamp(54px,4.2vw,70px);padding:0 clamp(24px,2.4vw,40px);font-size:clamp(15.5px,1.32vw,21px);border-radius:12px}
+.btn-lg .ico{width:clamp(18px,1.4vw,22px);height:clamp(18px,1.4vw,22px)}
+.hero .btn-ghost{border-color:rgba(255,255,255,.6)}
+.hero .btn-ghost:hover .ico{transform:translateX(3px)}
+.seals{display:flex;flex-wrap:wrap;gap:12px clamp(10px,1.2vw,20px);margin-top:clamp(32px,3.5vw,58px);padding-top:clamp(28px,2.4vw,40px);border-top:1px solid rgba(255,255,255,.14)}
+.seal{display:inline-flex;align-items:center;gap:9px;padding:clamp(6px,.55vw,9px) clamp(12px,1.05vw,18px);border:1px solid rgba(255,255,255,.24);border-radius:999px;font-size:clamp(12.5px,.93vw,15.5px);font-weight:700;color:#fff}
+.seal .ico{width:clamp(15px,1.15vw,19px);height:clamp(15px,1.15vw,19px);color:var(--amber-500);stroke-width:2.4}
+.hero-visual{position:relative;display:flex;flex-direction:column;align-items:flex-end}
+.hero-device{position:relative;width:min(100%,clamp(300px,31.7vw,560px));margin-right:clamp(0px,3.4vw,60px)}
+.hero-device::before{content:"";position:absolute;inset:6% -4% 8% 12%;background:radial-gradient(closest-side,rgba(245,164,12,.22),rgba(245,164,12,.06) 60%,transparent);pointer-events:none}
+.hero-device::after{content:"";position:absolute;left:30%;right:-6%;bottom:-6%;height:20%;background:radial-gradient(closest-side at 62% 50%,rgba(0,0,0,.8),rgba(0,0,0,.35) 45%,transparent 70%),radial-gradient(closest-side at 55% 55%,rgba(245,164,12,.16),transparent);pointer-events:none}
+.hero-device img{position:relative;z-index:1;width:100%;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55)) drop-shadow(-6px -4px 26px rgba(245,164,12,.14))}
+.waves{position:absolute;inset:0;z-index:0;width:100%;height:100%;overflow:visible;pointer-events:none;filter:drop-shadow(0 0 4px rgba(245,164,12,.7)) drop-shadow(0 0 14px rgba(245,164,12,.35))}
+.waves path{fill:none;stroke:url(#wave-grad);stroke-linecap:round;animation:wave 3.2s ease-in-out infinite}
+.waves path:nth-child(2){animation-delay:.25s}.waves path:nth-child(3){animation-delay:.5s}.waves path:nth-child(4){animation-delay:.75s}
+@keyframes wave{0%,100%{opacity:var(--o,1)}50%{opacity:calc(var(--o,1)*.35)}}
+.hero-models{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.8vw,30px);width:min(100%,clamp(300px,32.4vw,570px));margin:clamp(16px,2.6vw,46px) clamp(0px,3.7vw,64px) 0 0}
+.hero-models a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:clamp(6px,.6vw,10px) clamp(6px,.6vw,10px) clamp(10px,1vw,16px);border:1px solid rgba(255,255,255,.17);border-radius:12px;background:linear-gradient(180deg,#2b2c31,#1c1d21);font-size:clamp(13px,1.15vw,19px);font-weight:700;color:#fff;text-align:center;line-height:1.2;transition:border-color .2s,transform .25s var(--ease)}
+.hero-models a:hover{border-color:rgba(245,164,12,.7);transform:translateY(-3px)}
+.hero-models img{width:100%;aspect-ratio:1/1;object-fit:contain}
 
 /* ---------- Números + logos ---------- */
 .proof{padding:clamp(40px,5vw,56px) 0 clamp(28px,4vw,40px);background:#fff}
@@ -370,9 +364,12 @@ table.choose{width:100%;border-collapse:collapse;font-size:15px}
   .group-info .btn{margin-top:0}
 }
 @media (max-width:980px){
-  .hero-inner{grid-template-columns:1fr}
+  .hero-inner{grid-template-columns:1fr;gap:20px}
+  .hero h1 br{display:none}
   .hero-copy{max-width:none}
-  .hero-visual{max-width:560px;width:100%;margin:0 auto}
+  .hero-visual{align-items:center;max-width:560px;width:100%;margin:0 auto}
+  .hero-device{width:min(84%,460px);margin:0 0 0 14%}
+  .hero-models{margin-right:0}
   .pain-grid,.steps-grid,.contact-grid{grid-template-columns:1fr}
   .data-card{position:static}
   .difs{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -382,10 +379,8 @@ table.choose{width:100%;border-collapse:collapse;font-size:15px}
   .mobile-cta{display:block}
 }
 @media (max-width:720px){
-  .hero{padding:8px 8px 0}
-  .hero-points{grid-template-columns:1fr;gap:12px}
-  .hero-models{gap:8px}
-  .hero-models a{padding:6px 6px 8px;font-size:11.5px;border-radius:12px}
+  .hero-actions .btn{flex:1 1 220px}
+  .seals{gap:10px}
   .stats{grid-template-columns:1fr}
   .stat{display:flex;align-items:baseline;gap:16px;padding:20px 22px}
   .stat span{margin-top:0}
@@ -403,11 +398,6 @@ table.choose{width:100%;border-collapse:collapse;font-size:15px}
   .app-grid{grid-template-columns:1fr}
   .difs{grid-template-columns:1fr}
   .dif:nth-child(5){grid-column:span 1}
-  .read-card{left:10px;bottom:14px;padding:10px 14px 10px 10px}
-  .read-card.r2{right:10px;top:12px}
-  .read-card .dot{width:34px;height:34px}
-  .read-card b{font-size:13.5px}
-  .read-card span{font-size:11.5px}
   .band{padding:var(--sec-pad) 8px 0}
   /* Tabela vira cartões */
   table.choose,.choose tbody,.choose tr,.choose td{display:block;width:100%}
@@ -455,7 +445,7 @@ table.choose{width:100%;border-collapse:collapse;font-size:15px}
 </svg>
 
 <header class="site-header">
-  <div class="wrap nav">
+  <div class="wide nav">
     <a href="#topo" aria-label="Smartx — início"><img class="brand" src="assets/logo-smartx-preto.webp" alt="Smartx" width="744" height="119"></a>
     <div class="nav-side">
       <span class="nav-tag"><svg class="ico"><use href="#i-pin"/></svg>Cobertura técnica nacional</span>
@@ -467,43 +457,45 @@ table.choose{width:100%;border-collapse:collapse;font-size:15px}
 <main id="topo">
   <!-- HERO -->
   <section class="hero on-dark" aria-labelledby="hero-title">
-    <div class="hero-card">
-      <div class="hero-inner">
-        <div class="hero-copy">
-          <span class="eyebrow reveal">Pads, leitores e coletores RFID</span>
-          <h1 id="hero-title" class="reveal d1"><span class="accent">Leitor RFID</span> UHF e coletores para inventário e conferência</h1>
-          <p class="hero-lead reveal d2">Pad de mesa, leitores de mão, coletores com tela Android e leitores para grandes áreas. Todos UHF e de fabricação Smartx, para contar o estoque, auditar o patrimônio e gravar etiquetas.</p>
-          <div class="hero-actions reveal d3">
-            <a class="btn" href="#cotacao" data-cta="hero">Solicitar cotação <svg class="ico"><use href="#i-arrow"/></svg></a>
-            <a class="btn btn-ghost" href="#equipamentos" data-cta="hero-equipamentos">Ver equipamentos <svg class="ico"><use href="#i-down"/></svg></a>
-          </div>
-          <ul class="hero-points reveal d3">
-            <li><svg class="ico"><use href="#i-signal"/></svg><span><b>Leitores UHF</b>de mão e de mesa</span></li>
-            <li><svg class="ico"><use href="#i-phone"/></svg><span><b>Coletores com</b>tela Android</span></li>
-            <li><svg class="ico"><use href="#i-pen"/></svg><span><b>Leitura e</b>gravação RFID</span></li>
-          </ul>
-          <ul class="seals reveal d3" aria-label="Selos">
-            <li class="seal"><svg class="ico"><use href="#i-check"/></svg>Desde 2004 em RFID</li>
-            <li class="seal"><svg class="ico"><use href="#i-check"/></svg>Fabricação própria</li>
-            <li class="seal"><svg class="ico"><use href="#i-check"/></svg>Cobertura técnica nacional</li>
-          </ul>
+    <div class="wide hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow reveal">Pads, leitores e coletores RFID</span>
+        <h1 id="hero-title" class="reveal d1"><span class="accent">Leitor RFID</span> UHF e<br> coletores para<br> inventário e conferência</h1>
+        <p class="hero-lead reveal d2">Equipamentos para contar estoque, auditar patrimônio e gravar etiquetas.</p>
+        <div class="hero-actions reveal d3">
+          <a class="btn btn-lg" href="#cotacao" data-cta="hero">Solicitar cotação <svg class="ico"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-lg btn-ghost" href="#equipamentos" data-cta="hero-equipamentos">Ver equipamentos <svg class="ico"><use href="#i-arrow"/></svg></a>
         </div>
-        <div class="hero-visual reveal d2">
-          <div class="hero-figure">
-            <div class="hero-stage">
-              <img src="assets/hero-coletor-rfid.webp" alt="Coletor RFID UHF Smartx de mão, com gatilho" width="1000" height="1000" fetchpriority="high">
-              <span class="scan" aria-hidden="true"></span>
-            </div>
-            <div class="read-card r2" aria-hidden="true"><span class="dot"><svg class="ico"><use href="#i-signal"/></svg></span><div><b>Leitura simultânea</b><span>várias etiquetas de uma vez</span></div></div>
-            <div class="read-card" aria-hidden="true"><span class="dot"><svg class="ico"><use href="#i-sync"/></svg></span><div><b>Inventário off-line</b><span>sincroniza a contagem depois</span></div></div>
-          </div>
-          <ul class="hero-models" aria-label="Alguns modelos">
-            <li><a href="#equipamentos" data-cta="hero-modelo" data-produto="X Pad"><img src="assets/leitores/x-pad.webp" alt="" width="800" height="800">X Pad</a></li>
-            <li><a href="#equipamentos" data-cta="hero-modelo" data-produto="Raquete"><img src="assets/leitores/raquete-rfid-uhf.webp" alt="" width="800" height="800">Raquete</a></li>
-            <li><a href="#equipamentos" data-cta="hero-modelo" data-produto="XC72"><img src="assets/leitores/xc72.webp" alt="" width="800" height="800">XC72</a></li>
-            <li class="more"><a href="#equipamentos" data-cta="hero-modelos"><b>8</b>modelos UHF</a></li>
-          </ul>
+        <ul class="seals reveal d3" aria-label="Selos">
+          <li class="seal"><svg class="ico"><use href="#i-check"/></svg>Desde 2004 em RFID</li>
+          <li class="seal"><svg class="ico"><use href="#i-check"/></svg>Fabricação própria</li>
+          <li class="seal"><svg class="ico"><use href="#i-check"/></svg>Cobertura técnica nacional</li>
+        </ul>
+      </div>
+      <div class="hero-visual reveal d2">
+        <div class="hero-device">
+          <svg class="waves" viewBox="0 0 1000 976" aria-hidden="true">
+            <defs>
+              <linearGradient id="wave-grad" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0" y2="1040">
+                <stop offset="0" stop-color="#f5a40c" stop-opacity="0"/>
+                <stop offset=".3" stop-color="#f5a40c"/>
+                <stop offset=".5" stop-color="#ffc04a"/>
+                <stop offset=".7" stop-color="#f5a40c"/>
+                <stop offset="1" stop-color="#f5a40c" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path d="M99 218 A380 380 0 0 0 99 862" stroke-width="5" style="--o:.9"/>
+            <path d="M72 175 A430 430 0 0 0 72 905" stroke-width="4.5" style="--o:.65"/>
+            <path d="M46 133 A480 480 0 0 0 46 947" stroke-width="4" style="--o:.42"/>
+            <path d="M19 91 A530 530 0 0 0 19 989" stroke-width="3.5" style="--o:.24"/>
+          </svg>
+          <img src="assets/hero-coletor-rfid-transparente.webp" alt="Coletor RFID UHF Smartx de mão, com gatilho" width="1000" height="976" fetchpriority="high">
         </div>
+        <ul class="hero-models" aria-label="Alguns modelos">
+          <li><a href="#equipamentos" data-cta="hero-modelo" data-produto="X Pad"><img src="assets/leitores/x-pad-transparente.webp" alt="" width="400" height="400">X&nbsp;Pad</a></li>
+          <li><a href="#equipamentos" data-cta="hero-modelo" data-produto="Raquete"><img src="assets/leitores/raquete-transparente.webp" alt="" width="400" height="400">Raquete</a></li>
+          <li><a href="#equipamentos" data-cta="hero-modelo" data-produto="XC72"><img src="assets/leitores/xc72-transparente.webp" alt="" width="400" height="400">XC72</a></li>
+        </ul>
       </div>
     </div>
   </section>
