@@ -78,7 +78,7 @@
   --amber-500:#f5a40c;--amber-600:#e08f00;--amber-700:#b87300;--amber-100:#fff1d6;--amber-50:#fff8ea;
   --green-600:#1f7a45;--red-600:#c4362b;
   --ink:#16181d;--text:#3d424b;--muted:#6a707b;--line:#e6e7ea;--line-strong:#d3d6db;--surface:#f5f5f3;--white:#fff;
-  --r-sm:10px;--r-md:14px;--r-lg:20px;--r-xl:26px;
+  --r-sm:10px;--r-md:16px;--r-lg:22px;--r-xl:30px;
   --sh-sm:0 1px 2px rgba(14,16,19,.06),0 1px 3px rgba(14,16,19,.05);
   --sh-md:0 18px 40px -22px rgba(14,16,19,.35);
   --ease:cubic-bezier(.2,.7,.2,1);
@@ -354,7 +354,7 @@ table.choose{width:100%;border-collapse:collapse;font-size:15px}
 /* ---------- Decoração de fundo (semitransparente, atrás do conteúdo) ---------- */
 .proof,.site-footer{position:relative;isolation:isolate;overflow:hidden}
 /* seções claras com leve tom quente, em vez de branco chapado */
-.proof{background:linear-gradient(180deg,#fff 0%,#fbf9f5 100%)}
+.proof{background:linear-gradient(180deg,#fff 0%,#fbf9f5 60%,#fff 100%)}
 #qual-leitor,#como-funciona,#diferenciais,#cotacao{background:linear-gradient(180deg,#fff 0%,#faf7f1 55%,#fff 100%)}
 .lineup-sec,.apps,.faq{background:linear-gradient(180deg,#f6f4ef,#f3f1ec)}
 .deco{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
@@ -371,6 +371,15 @@ table.choose{width:100%;border-collapse:collapse;font-size:15px}
 .d-svg{height:auto;color:var(--amber-500);opacity:var(--a,.18);overflow:visible}
 .d-svg.ink{color:var(--ink)}
 .on-dark .d-svg.ink,.site-footer .d-svg.ink{color:#fff}
+
+/* ---------- Seções em cartão: cantos arredondados com margem branca ---------- */
+:root{--card-r:clamp(26px,3.4vw,56px);--card-gap:12px}
+.hero,.lineup-sec,.pain,.apps,#segmentos,.faq,.site-footer{margin:var(--card-gap) var(--card-gap) 0;border-radius:var(--card-r);overflow:hidden}
+.site-footer{margin-bottom:var(--card-gap)}
+.deco{border-radius:inherit}
+.band{padding:var(--sec-pad) var(--card-gap) 0}
+.band-card{max-width:none;border-radius:var(--card-r)}
+@media (max-width:720px){:root{--card-gap:8px}}
 
 /* ---------- Entrada animada ---------- */
 .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
