@@ -351,6 +351,27 @@ table.choose{width:100%;border-collapse:collapse;font-size:15px}
 .mobile-cta .btn{width:100%;box-shadow:0 18px 34px -12px rgba(0,0,0,.5)}
 .mobile-cta.show{transform:none}
 
+/* ---------- Decoração de fundo (semitransparente, atrás do conteúdo) ---------- */
+.proof,.site-footer{position:relative;isolation:isolate;overflow:hidden}
+/* seções claras com leve tom quente, em vez de branco chapado */
+.proof{background:linear-gradient(180deg,#fff 0%,#fbf9f5 100%)}
+#qual-leitor,#como-funciona,#diferenciais,#cotacao{background:linear-gradient(180deg,#fff 0%,#faf7f1 55%,#fff 100%)}
+.lineup-sec,.apps,.faq{background:linear-gradient(180deg,#f6f4ef,#f3f1ec)}
+.deco{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.deco>*{position:absolute;display:block}
+/* luz âmbar difusa */
+.d-glow{width:var(--s,560px);aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(245,164,12,calc(var(--a,.14)*1.5)),rgba(245,164,12,0))}
+/* anéis concêntricos (radar) */
+.d-rings{width:var(--s,720px);aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 calc(var(--g,46px) - 2px),rgba(var(--c,245,164,12),calc(var(--a,.2)*1.5)) calc(var(--g,46px) - 2px) var(--g,46px));-webkit-mask-image:radial-gradient(closest-side,transparent 6%,#000 28%,transparent 100%);mask-image:radial-gradient(closest-side,transparent 6%,#000 28%,transparent 100%)}
+/* grade técnica que se apaga */
+.d-grid{inset:0;background-image:linear-gradient(rgba(var(--c,22,24,29),var(--a,.055)) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--c,22,24,29),var(--a,.055)) 1px,transparent 1px);background-size:56px 56px;background-position:center top;-webkit-mask-image:var(--m,radial-gradient(70% 60% at 50% 0%,#000,transparent));mask-image:var(--m,radial-gradient(70% 60% at 50% 0%,#000,transparent))}
+.d-grid{--a:.065}
+.on-dark .d-grid,.site-footer .d-grid{--c:255,255,255;--a:.05}
+/* ondas e etiquetas em linha */
+.d-svg{height:auto;color:var(--amber-500);opacity:var(--a,.18);overflow:visible}
+.d-svg.ink{color:var(--ink)}
+.on-dark .d-svg.ink,.site-footer .d-svg.ink{color:#fff}
+
 /* ---------- Entrada animada ---------- */
 .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .js .reveal.in{opacity:1;transform:none}
@@ -399,6 +420,9 @@ table.choose{width:100%;border-collapse:collapse;font-size:15px}
   .difs{grid-template-columns:1fr}
   .dif:nth-child(5){grid-column:span 1}
   .band{padding:var(--sec-pad) 8px 0}
+  /* Decoração mais leve no celular: sem ondas e etiquetas atrás do texto */
+  .deco .d-svg{display:none}
+  .deco .d-rings{opacity:.6}
   /* Tabela vira cartões */
   table.choose,.choose tbody,.choose tr,.choose td{display:block;width:100%}
   .choose thead{display:none}
@@ -441,6 +465,17 @@ table.choose{width:100%;border-collapse:collapse;font-size:15px}
   <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M7 12h10"/></symbol>
   <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9h16v1.5a2.7 2.7 0 0 1-5.3 0 2.7 2.7 0 0 1-5.4 0A2.7 2.7 0 0 1 4 10.5V9z"/><path d="M5 13v8h14v-8M10 21v-5h4v5"/></symbol>
   <symbol id="i-shirt" viewBox="0 0 24 24"><path d="M8 3L3 6l2 4 2-1v12h10V9l2 1 2-4-5-3a4 4 0 0 1-8 0z"/></symbol>
+  <!-- Decoração: ondas de sinal RFID e etiqueta (inlay com antena e chip) -->
+  <symbol id="d-waves" viewBox="0 0 240 240"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+    <path d="M146.7 95.9A36 36 0 0 1 146.7 144.1M93.3 95.9A36 36 0 0 0 93.3 144.1"/>
+    <path d="M164.6 79.9A60 60 0 0 1 164.6 160.1M75.4 79.9A60 60 0 0 0 75.4 160.1" stroke-opacity=".75"/>
+    <path d="M182.4 63.8A84 84 0 0 1 182.4 176.2M57.6 63.8A84 84 0 0 0 57.6 176.2" stroke-opacity=".5"/>
+    <path d="M200.2 47.7A108 108 0 0 1 200.2 192.3M39.8 47.7A108 108 0 0 0 39.8 192.3" stroke-opacity=".28"/>
+  </g><circle cx="120" cy="120" r="8" fill="currentColor"/></symbol>
+  <symbol id="d-tag" viewBox="0 0 240 100"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+    <rect x="2" y="2" width="236" height="96" rx="10"/>
+    <path d="M112 50H106V28H90V72H74V28H58V72H42V28H26V72H14M128 50H134V28H150V72H166V28H182V72H198V28H214V72H226"/>
+  </g><rect x="112" y="42" width="16" height="16" rx="2.5" fill="currentColor"/></symbol>
   <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.5l2.2 11h10.6L20.5 7H7"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></symbol>
 </svg>
 
@@ -502,6 +537,11 @@ table.choose{width:100%;border-collapse:collapse;font-size:15px}
 
   <!-- CLIENTES E NÚMEROS -->
   <section class="proof" aria-label="Clientes e números">
+    <div class="deco" aria-hidden="true">
+      <span class="d-grid" style="--m:radial-gradient(65% 100% at 50% 0%,#000,transparent 75%)"></span>
+      <span class="d-glow" style="--s:560px;--a:.10;left:-200px;top:-220px"></span>
+      <span class="d-glow" style="--s:560px;--a:.09;right:-220px;bottom:-280px"></span>
+    </div>
     <div class="wrap">
       <div class="stats">
         <div class="stat reveal"><b>90%</b><span>de redução no tempo de inventário</span></div>
@@ -540,6 +580,14 @@ table.choose{width:100%;border-collapse:collapse;font-size:15px}
 
   <!-- EQUIPAMENTOS: LINHAS DE PRODUTO + VITRINE (8 itens em 4 grupos) -->
   <section class="section lineup-sec" id="equipamentos" aria-labelledby="lines-title">
+    <div class="deco" aria-hidden="true">
+      <span class="d-glow" style="--s:780px;--a:.15;right:-280px;top:-240px"></span>
+      <span class="d-rings" style="--s:940px;--a:.18;left:-470px;top:34%"></span>
+      <span class="d-glow" style="--s:640px;--a:.10;left:-260px;bottom:4%"></span>
+      <svg class="d-svg d-tag ink" viewBox="0 0 240 100" style="width:300px;right:-70px;top:30%;transform:rotate(-14deg);--a:.09"><use href="#d-tag"/></svg>
+      <svg class="d-svg" viewBox="0 0 240 240" style="width:280px;right:2%;bottom:5%;--a:.2"><use href="#d-waves"/></svg>
+      <svg class="d-svg d-tag ink" viewBox="0 0 240 100" style="width:220px;left:-40px;top:16%;transform:rotate(9deg);--a:.07"><use href="#d-tag"/></svg>
+    </div>
     <div class="wrap">
       <div class="section-head reveal">
         <span class="eyebrow">Equipamentos de leitura RFID</span>
@@ -642,6 +690,12 @@ table.choose{width:100%;border-collapse:collapse;font-size:15px}
 
   <!-- TABELA TÉCNICA -->
   <section class="section" id="qual-leitor" aria-labelledby="spec-title">
+    <div class="deco" aria-hidden="true">
+      <span class="d-grid" style="--m:radial-gradient(60% 75% at 50% 35%,#000,transparent 80%)"></span>
+      <span class="d-glow" style="--s:820px;--a:.10;left:50%;top:18%;transform:translateX(-50%)"></span>
+      <svg class="d-svg" viewBox="0 0 240 240" style="width:360px;left:-120px;top:70px;--a:.18"><use href="#d-waves"/></svg>
+      <span class="d-rings" style="--s:700px;--a:.18;right:-320px;bottom:-240px"></span>
+    </div>
     <div class="wrap">
       <div class="section-head reveal">
         <span class="eyebrow">Qual leitor usar</span>
@@ -670,6 +724,13 @@ table.choose{width:100%;border-collapse:collapse;font-size:15px}
 
   <!-- FRASE DE AUTORIDADE / PROBLEMA -->
   <section class="section pain on-dark" aria-labelledby="pain-title">
+    <div class="deco" aria-hidden="true">
+      <span class="d-grid" style="--m:radial-gradient(55% 90% at 18% 50%,#000,transparent 80%)"></span>
+      <span class="d-glow" style="--s:760px;--a:.17;left:-240px;top:50%;transform:translateY(-50%)"></span>
+      <span class="d-rings" style="--s:980px;--a:.14;right:-420px;top:-340px"></span>
+      <span class="d-glow" style="--s:520px;--a:.10;right:-160px;bottom:-220px"></span>
+      <svg class="d-svg d-tag ink" viewBox="0 0 240 100" style="width:250px;left:36%;bottom:-34px;transform:rotate(7deg);--a:.08"><use href="#d-tag"/></svg>
+    </div>
     <div class="wrap pain-grid">
       <blockquote class="reveal">
         <span class="eyebrow">O custo da contagem manual</span>
@@ -689,6 +750,12 @@ table.choose{width:100%;border-collapse:collapse;font-size:15px}
 
   <!-- APLICAÇÕES -->
   <section class="section apps" id="aplicacoes" aria-labelledby="apps-title">
+    <div class="deco" aria-hidden="true">
+      <span class="d-glow" style="--s:680px;--a:.13;left:-240px;top:-140px"></span>
+      <span class="d-glow" style="--s:600px;--a:.11;right:-220px;bottom:-220px"></span>
+      <svg class="d-svg" viewBox="0 0 240 240" style="width:320px;right:-100px;top:60px;--a:.2"><use href="#d-waves"/></svg>
+      <svg class="d-svg d-tag ink" viewBox="0 0 240 100" style="width:250px;left:-60px;bottom:50px;transform:rotate(12deg);--a:.08"><use href="#d-tag"/></svg>
+    </div>
     <div class="wrap">
       <div class="section-head reveal">
         <span class="eyebrow">Aplicações</span>
@@ -738,6 +805,12 @@ table.choose{width:100%;border-collapse:collapse;font-size:15px}
 
   <!-- COMO FUNCIONA + DADOS QUE O CLIENTE PODE ENVIAR -->
   <section class="section" id="como-funciona" aria-labelledby="steps-title">
+    <div class="deco" aria-hidden="true">
+      <span class="d-grid" style="--m:radial-gradient(50% 70% at 0% 40%,#000,transparent 80%)"></span>
+      <span class="d-rings" style="--s:860px;--a:.18;right:-340px;top:20%"></span>
+      <span class="d-glow" style="--s:640px;--a:.12;right:-120px;top:30%"></span>
+      <svg class="d-svg d-tag ink" viewBox="0 0 240 100" style="width:230px;left:-50px;top:46px;transform:rotate(-8deg);--a:.07"><use href="#d-tag"/></svg>
+    </div>
     <div class="wrap">
       <div class="section-head reveal">
         <span class="eyebrow">Como funciona</span>
@@ -770,6 +843,11 @@ table.choose{width:100%;border-collapse:collapse;font-size:15px}
 
   <!-- SEGMENTOS -->
   <section class="section on-dark" id="segmentos" aria-labelledby="seg-title">
+    <div class="deco" aria-hidden="true">
+      <span class="d-rings" style="--s:1180px;--a:.13;--g:58px;left:50%;top:58%;transform:translate(-50%,-50%)"></span>
+      <span class="d-glow" style="--s:700px;--a:.15;left:50%;top:62%;transform:translate(-50%,-50%)"></span>
+      <span class="d-grid" style="--m:radial-gradient(45% 80% at 50% 0%,#000,transparent 80%)"></span>
+    </div>
     <div class="wrap">
       <div class="section-head reveal">
         <span class="eyebrow">Segmentos</span>
@@ -791,6 +869,13 @@ table.choose{width:100%;border-collapse:collapse;font-size:15px}
 
   <!-- DIFERENCIAIS -->
   <section class="section" id="diferenciais" aria-labelledby="dif-title">
+    <div class="deco" aria-hidden="true">
+      <span class="d-grid" style="--m:radial-gradient(60% 55% at 50% 100%,#000,transparent 80%)"></span>
+      <span class="d-glow" style="--s:720px;--a:.13;left:-270px;top:6%"></span>
+      <span class="d-glow" style="--s:580px;--a:.11;right:-210px;bottom:-140px"></span>
+      <svg class="d-svg d-tag ink" viewBox="0 0 240 100" style="width:300px;right:-80px;top:56px;transform:rotate(-10deg);--a:.08"><use href="#d-tag"/></svg>
+      <svg class="d-svg" viewBox="0 0 240 240" style="width:260px;left:-90px;bottom:40px;--a:.16"><use href="#d-waves"/></svg>
+    </div>
     <div class="wrap">
       <div class="section-head reveal">
         <span class="eyebrow">Especialistas desde 2004</span>
@@ -808,6 +893,12 @@ table.choose{width:100%;border-collapse:collapse;font-size:15px}
 
   <!-- PERGUNTAS FREQUENTES -->
   <section class="section faq" id="faq" aria-labelledby="faq-title">
+    <div class="deco" aria-hidden="true">
+      <svg class="d-svg" viewBox="0 0 240 240" style="width:440px;left:-170px;top:36%;--a:.15"><use href="#d-waves"/></svg>
+      <span class="d-rings" style="--s:760px;--a:.17;right:-350px;top:-180px"></span>
+      <span class="d-glow" style="--s:640px;--a:.11;right:-240px;bottom:-200px"></span>
+      <span class="d-glow" style="--s:520px;--a:.09;left:-200px;top:-160px"></span>
+    </div>
     <div class="wrap">
       <div class="section-head reveal">
         <span class="eyebrow">Perguntas frequentes</span>
@@ -829,6 +920,10 @@ table.choose{width:100%;border-collapse:collapse;font-size:15px}
   <!-- FAIXA DE CTA -->
   <section class="band" aria-labelledby="band-title">
     <div class="band-card">
+      <div class="deco" aria-hidden="true">
+        <span class="d-rings" style="--s:680px;--c:255,255,255;--a:.28;right:-180px;top:50%;transform:translateY(-50%)"></span>
+        <svg class="d-svg d-tag ink" viewBox="0 0 240 100" style="width:240px;left:42%;top:-36px;transform:rotate(-8deg);--a:.1"><use href="#d-tag"/></svg>
+      </div>
       <div class="band-in">
         <div>
           <h2 id="band-title">Reduza o tempo de contagem</h2>
@@ -841,6 +936,12 @@ table.choose{width:100%;border-collapse:collapse;font-size:15px}
 
   <!-- COTAÇÃO: conversão só pelo shortcode do plugin -->
   <section class="section" id="cotacao" aria-labelledby="contact-title">
+    <div class="deco" aria-hidden="true">
+      <span class="d-glow" style="--s:820px;--a:.15;right:-160px;top:4%"></span>
+      <span class="d-rings" style="--s:920px;--a:.16;right:-380px;top:-120px"></span>
+      <span class="d-grid" style="--m:radial-gradient(50% 75% at 0% 100%,#000,transparent 80%)"></span>
+      <svg class="d-svg d-tag ink" viewBox="0 0 240 100" style="width:250px;left:-70px;bottom:40px;transform:rotate(-8deg);--a:.08"><use href="#d-tag"/></svg>
+    </div>
     <div class="wrap contact-grid">
       <div class="contact-copy reveal">
         <span class="eyebrow">Cotação</span>
@@ -872,6 +973,11 @@ table.choose{width:100%;border-collapse:collapse;font-size:15px}
 </main>
 
 <footer class="site-footer">
+  <div class="deco" aria-hidden="true">
+    <span class="d-grid" style="--m:radial-gradient(50% 120% at 100% 0%,#000,transparent 80%)"></span>
+    <span class="d-glow" style="--s:560px;--a:.12;right:-160px;top:-260px"></span>
+    <svg class="d-svg" viewBox="0 0 240 240" style="width:240px;right:6%;bottom:-90px;--a:.12"><use href="#d-waves"/></svg>
+  </div>
   <div class="wrap">
     <div class="foot">
       <img src="assets/logo-smartx-branco.webp" alt="Smartx" width="744" height="119" loading="lazy">
