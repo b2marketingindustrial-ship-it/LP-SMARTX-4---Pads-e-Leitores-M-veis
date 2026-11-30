@@ -8,7 +8,7 @@ URL final: `https://lp.smartx.com.br/leitores-rfid` (canonical, sitemap e robots
 
 ## Estrutura
 
-`index.html`: página única e autocontida (HTML, CSS e JS inline). Única dependência externa: Google Fonts (Plus Jakarta Sans). Sem menu de navegação, sem botão de WhatsApp e sem formulário próprio.
+`index.html`: página única e autocontida (HTML, CSS e JS inline). Única dependência externa: Google Fonts (Plus Jakarta Sans). Sem menu de navegação, sem botão de WhatsApp e sem formulário próprio. Header, slots de shortcode, CTAs e rodapé seguem o padrão B2 (LP-STARTER-B2 v2.8).
 
 Seções: topo (H1 + selos; coletor com fundo transparente e ondas RFID em SVG; 3 modelos) · números e logos de clientes (carrossel) · equipamentos (4 linhas com os 8 modelos) · tabela "qual leitor usar" (8) · frase de autoridade + custos da contagem manual · aplicações (4) · como funciona (4 passos) + dados que o cliente pode enviar (6) · segmentos (8) · diferenciais (5) · perguntas frequentes (8, com FAQPage no JSON-LD) · faixa de CTA · cotação.
 
@@ -23,16 +23,23 @@ Seções: topo (H1 + selos; coletor com fundo transparente e ondas RFID em SVG; 
 
 Nomes dos anúncios: X Pad = Leitor de Mesa Pad UHF · Read Car = Hunter Car · Pallet Reader = Leitor Pallet. Fotos tiradas do site smartx.com.br e recortadas em 800×800 com fundo branco.
 
-## Conversão (shortcode do plugin)
+## Conversão (padrão B2: 2 shortcodes + CTAs do plugin)
 
-Na seção `#cotacao` há o `<div id="shortcode-cotacao">`. Cole ali o shortcode do plugin (ou o HTML que ele gera).
-Enquanto o div estiver vazio, aparece um **bloco provisório** que abre um e-mail para `smartx@smartx.com.br` já com os 6 dados da cotação, o equipamento clicado e as UTMs/gclid. Para trocar o e-mail, edite `CONFIG.fallbackEmail`.
+- **Chat**: no hero, coluna de 300px com o `<div id="shortcode-chat">`. Cole ali o shortcode do chat do plugin de atendimento.
+- **Formulário**: na seção `#cotacao`, o `<div id="shortcode-cotacao">`. Cole ali o shortcode do formulário.
+- Enquanto um slot estiver vazio, aparece o placeholder tracejado "Espaço reservado · Shortcode — …". Ele some sozinho quando o slot recebe conteúdo.
+- Todo CTA é `<button type="button" class="btn-slave-whats">`: o plugin de atendimento do WordPress captura o clique. Nenhum CTA é link.
+- Sem WhatsApp (decisão do cliente) e sem barra fixa de CTA no celular: no celular o CTA curto "Cotação" fica no header fixo.
+
+## Rastreamento (`data-cta`, para configurar no GTM/GA4)
+
+`header-cta` · `hero-primary` · `hero-secondary` · `hero-modelo-xpad` · `hero-modelo-raquete` · `hero-modelo-xc72` · `linhas-xpad` · `linhas-leitores-mao` · `linhas-coletores` · `linhas-grandes-areas` · `especificacoes-cta` · `processo-cta` · `faixa-cta`
 
 ## Configuração (bloco `CONFIG` no fim do `index.html`)
 
 - `gtmId`: ID do Google Tag Manager. Vazio = não carrega.
 - `privacyUrl`: política de privacidade (já com a do site).
-- Eventos no `dataLayer`: `cta_click` (com `cta_local` e `produto`) e `faq_open`. UTMs, `gclid` e `keyword` ficam guardados por 90 dias.
+- Eventos no `dataLayer`: `cta_click` (com `cta_local` = `data-cta` e `produto`) e `faq_open`. UTMs, `gclid` e `keyword` ficam guardados por 90 dias.
 
 ## Cores
 
