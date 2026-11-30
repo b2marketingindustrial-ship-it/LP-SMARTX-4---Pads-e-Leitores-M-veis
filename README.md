@@ -51,7 +51,7 @@ Nomes dos anúncios: X Pad = Leitor de Mesa Pad UHF · Read Car = Hunter Car · 
 
 ## Rastreamento (`data-cta`, para configurar no GTM/GA4)
 
-`header-cta` · `hero-primary` · `hero-secondary` · `hero-modelo-xpad` · `hero-modelo-raquete` · `hero-modelo-xc72` · `linhas-xpad` · `linhas-leitores-mao` · `linhas-coletores` · `linhas-grandes-areas` · `especificacoes-cta` · `processo-cta` · `faixa-cta`
+`header-cta` · `hero-primary` · `hero-secondary` · `hero-modelo-xpad` · `hero-modelo-raquete` · `hero-modelo-xc72` · `linhas-xpad` · `linhas-leitores-mao` · `linhas-coletores` · `linhas-grandes-areas` · `especificacoes-cta` · `processo-cta` · `faixa-cta` · `cotacao-cta` (botão "Falar com especialista" da cotação)
 
 ## Configuração (bloco `CONFIG` no `<script>` final)
 
