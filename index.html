@@ -507,6 +507,97 @@ main h2{font-size:clamp(29px,3.4vw,44px)!important;line-height:1.12!important;le
 .hero .eyebrow{font-size:15px!important}
 .hero-lead,.hero .sub{font-size:clamp(17px,1.4vw,21px)!important;line-height:1.45!important}
 main .section-head p,main .head-left p,main .sec-head .lead,main .apps-head p,main .mesa-lead .lead{font-size:17px!important;line-height:1.6!important}
+
+/* ===================== DIREÇÃO VISUAL IGUAL NAS 5 LPs (revisão de 30/11/2026) ===================== */
+/* 1·2 Hero de ponta a ponta, cantos só embaixo; 3 colunas com texto mais largo */
+main>section.hero{margin:0!important;border-radius:0 0 40px 40px!important;overflow:hidden}
+@media (max-width:720px){main>section.hero{border-radius:0 0 24px 24px!important}}
+@media (min-width:1281px){.hero-inner{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr) 300px!important;gap:40px!important}}
+.hero h1 br{display:none}
+.hero-actions{display:flex;flex-wrap:wrap;gap:16px;margin-top:28px}
+/* 5·6 Seções em faixas retas, mesmo respiro, fundo alternado */
+main>section:not(.hero){margin:0!important;border-radius:0!important;box-shadow:none!important}
+main>section:not(.hero):not(.band){padding-top:96px!important;padding-bottom:96px!important}
+@media (max-width:720px){main>section:not(.hero):not(.band){padding-top:64px!important;padding-bottom:64px!important}}
+main>section.bgw{background:#fff!important}
+main>section.bgs{background:#f5f5f3!important}
+/* 7 Cabeçalhos de seção à esquerda */
+.section-head,.sec-head,.sec-head.center{text-align:left!important;margin-left:0!important;margin-right:0!important}
+.section-head{margin-bottom:clamp(40px,5vw,56px)!important}
+.section-head .eyebrow::after{display:none!important}
+.section-head p,.sec-head .lead,.sec-head.center .lead{margin-left:0!important;margin-right:0!important}
+.cta-row,.sec-cta{justify-content:flex-start!important}
+/* 9 Prova: números soltos com divisórias + logos em cartões num carrossel */
+.proof .stats{display:flex!important;flex-wrap:wrap;justify-content:flex-start!important;gap:24px 0!important;max-width:none!important;margin:0!important}
+.proof .stat{flex:1 1 0;min-width:200px;padding:4px 32px!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;text-align:left!important}
+.proof .stat:first-child{padding-left:0!important}
+.proof .stat+.stat{border-left:1px solid #d3d6db!important}
+.proof .stat::before{display:none!important}
+.proof .stat b{display:block;margin:0!important;font-size:clamp(40px,4vw,56px)!important;line-height:1!important;font-weight:800!important;letter-spacing:-.04em;color:#16181d!important}
+.proof .stat span{display:block;margin-top:10px!important;font-size:15px!important;font-weight:600;color:#6a707b!important;white-space:normal!important}
+.proof-title{text-align:left!important;justify-content:flex-start!important;margin-left:0!important}
+.proof-title::after{display:none!important}
+.logos-title{margin:48px 0 18px!important;text-align:left!important;font-size:13px!important;font-weight:700!important;letter-spacing:.12em!important;text-transform:uppercase;color:#6a707b!important}
+.marquee ul,.marquee-track{gap:16px!important}
+.marquee ul{padding-right:16px!important}
+.marquee li,.logo-card{flex:none;display:grid!important;place-items:center;width:auto!important;min-width:150px;height:76px!important;padding:0 24px!important;border:1px solid #e6e7ea!important;border-radius:16px!important;background:#fff!important;box-shadow:none!important}
+.marquee img,.logo-card img{max-height:40px!important;max-width:120px!important;width:auto!important;filter:none!important;opacity:1!important}
+/* 11 Diferenciais: título à esquerda + destaque escuro + 2×2 */
+.dif-layout{display:grid!important;grid-template-columns:minmax(0,.85fr) minmax(0,1.6fr)!important;gap:56px!important;align-items:start}
+.dif-intro{padding-top:0!important}
+.dif-lead{margin:16px 0 28px;font-size:17px;line-height:1.6;color:#6a707b}
+.difs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important}
+.dif{grid-column:auto!important;grid-row:auto;padding:24px!important}
+.dif.featured{grid-row:span 2!important;display:flex;flex-direction:column;justify-content:flex-end;background:#16181d!important;border-color:#16181d!important}
+.dif.featured h3{color:#fff!important}
+.dif.featured p{color:#c9ccd2!important}
+.dif h3{margin:16px 0 6px!important}
+.dif p{margin:0;font-size:15px!important;line-height:1.5!important}
+@media (max-width:980px){.dif-layout{grid-template-columns:1fr!important;gap:32px!important}.difs{grid-template-columns:repeat(2,minmax(0,1fr))!important}.dif.featured{grid-column:span 2!important;grid-row:auto!important}}
+@media (max-width:560px){.difs{grid-template-columns:1fr!important}.dif.featured{grid-column:auto!important}}
+/* 12 Faixa de CTA: faixa âmbar reta, antes do FAQ */
+main>section.band{padding:0!important;background:#f5a40c!important}
+.band-card{position:relative;max-width:none!important;margin:0!important;padding:56px 0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:hidden}
+.band-in{width:min(var(--page),100% - 2*var(--gutter))!important;max-width:none!important;margin:0 auto!important;display:flex!important;align-items:center;justify-content:space-between;gap:32px;padding:0!important}
+.band h2{color:#0e1013!important;margin:0!important}
+.band p{margin:10px 0 0!important;max-width:640px;font-size:17px;color:#3a2a05!important}
+@media (max-width:980px){.band-in{flex-direction:column;align-items:flex-start!important}}
+/* 13 Cotação (padrão B2 4.1.4): cinza, formulário à esquerda, texto + 3 selos à direita */
+#cotacao,#contato{background:#f5f5f3!important}
+.contact-grid,.contact{display:grid!important;grid-template-columns:1fr!important;gap:40px!important;align-items:center!important}
+@media (min-width:981px){.contact-grid,.contact{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)!important;gap:64px!important}.contact-grid>.lead-box,.contact>.lead-box{order:-1}}
+.cot-seals{display:flex;flex-wrap:wrap;gap:10px 24px;margin:28px 0 0;padding:0;list-style:none}
+.cot-seals li{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#16181d}
+.cot-seals svg{width:18px;height:18px;flex:none;color:#e08f00}
+/* 15 FAQ igual: 860px à esquerda, "+" que vira "−" */
+.faq-list,div.faq{max-width:860px!important;margin-left:0!important;margin-right:0!important}
+.faq details{border:1px solid #e6e7ea!important;border-radius:14px!important;background:#fff!important;box-shadow:none!important}
+.faq details[open]{border-color:#f5a40c!important}
+.faq summary{position:relative;display:block!important;padding:20px 64px 20px 22px!important}
+.faq summary .ico{display:none!important}
+.faq summary::after{content:"+"!important;position:absolute;right:20px;top:50%;left:auto;bottom:auto;width:28px!important;height:28px!important;margin:0!important;border:0!important;border-radius:50%!important;background:#f5f5f3;color:#16181d;display:grid;place-items:center;font-size:20px!important;font-weight:600!important;line-height:1!important;transform:translateY(-50%)!important}
+.faq details[open] summary::after{content:"\2212"!important;background:#fff1d6;color:#b87300;transform:translateY(-50%)!important}
+/* 15 Ícones iguais: 44px, cantos 12px, grafite com ícone âmbar */
+.app-num .ico,.dif .ico,svg.dif-ico{width:44px!important;height:44px!important;padding:11px!important;border-radius:12px!important;background:#16181d!important;color:#f5a40c!important}
+div.ico{width:44px!important;height:44px!important;padding:0!important;border-radius:12px!important;background:#16181d!important;color:#f5a40c!important;display:grid!important;place-items:center}
+div.ico svg{width:22px!important;height:22px!important;color:#f5a40c!important}
+.featured .ico,.dif.featured div.ico{background:#f5a40c!important;color:#0e1013!important}
+.dif.featured div.ico svg{color:#0e1013!important}
+/* 15 Cartões claros iguais: canto 16px, borda fina, sombra suave; hover sobe 4px com borda âmbar */
+.app,.dif:not(.featured),.step{border-radius:16px!important;border:1px solid #e6e7ea!important;background:#fff!important;box-shadow:0 1px 2px rgba(14,16,19,.05)!important;transition:transform .25s ease,border-color .2s,box-shadow .25s}
+.app:hover,.dif:not(.featured):hover,.step:hover{transform:translateY(-4px)!important;border-color:#f5a40c!important;box-shadow:0 18px 34px -22px rgba(14,16,19,.35)!important}
+/* Ajustes da revisão: chips à esquerda, H2 dos diferenciais sem itálico, destaque com H3 igual, hero mais baixo */
+.segs{justify-content:flex-start!important;margin-left:0!important;margin-right:0!important;max-width:none!important}
+.dif-intro h2 em{font-style:normal!important;color:#b87300}
+.dif.featured h3{font-size:20px!important;line-height:1.25!important}
+.hero-inner{padding-top:40px!important;padding-bottom:48px!important}
+/* Hero: selos numa linha só e menos folga entre pilares e selos */
+.hero .seals{flex-wrap:nowrap!important;gap:8px!important;margin-top:20px!important;padding-top:20px!important}
+.hero .seal{padding:6px 12px!important;font-size:12.5px!important;white-space:nowrap}
+.hero-points{margin-top:28px!important}
+@media (max-width:720px){.hero .seals{flex-wrap:wrap!important}}
+/* Prova no celular: números empilhados com divisória horizontal */
+@media (max-width:720px){.proof .stat{flex:1 1 100%!important;padding:16px 0!important;border-left:0!important;border-top:1px solid #d3d6db!important}.proof .stat:first-child{border-top:0!important;padding-top:0!important}}
 </style>
 </head>
 <body>
@@ -567,8 +658,8 @@ main .section-head p,main .head-left p,main .sec-head .lead,main .apps-head p,ma
   <section class="hero on-dark" aria-labelledby="hero-title">
     <div class="wide hero-inner">
       <div class="hero-copy">
-        <span class="eyebrow reveal">Pads, leitores e coletores RFID</span>
-        <h1 id="hero-title" class="reveal d1"><span class="accent">Leitor RFID</span> UHF e<br> coletores para<br> inventário e conferência</h1>
+        <span class="eyebrow reveal">Inventário e conferência</span>
+        <h1 id="hero-title" class="reveal d1"><span class="accent">Leitor RFID</span> UHF e coletores para inventário e conferência</h1>
         <p class="hero-lead reveal d2">Equipamentos para contar estoque, auditar patrimônio e gravar etiquetas.</p>
         <div class="hero-actions reveal d3">
           <button type="button" class="btn btn-lg btn-slave-whats" data-cta="hero-primary">Solicite sua cotação <svg class="ico"><use href="#i-arrow"/></svg></button>
@@ -613,7 +704,7 @@ main .section-head p,main .head-left p,main .sec-head .lead,main .apps-head p,ma
   </section>
 
   <!-- CLIENTES E NÚMEROS -->
-  <section class="proof" aria-label="Clientes e números">
+  <section class="bgw proof" aria-label="Clientes e números">
     <div class="deco" aria-hidden="true">
       <span class="d-grid" style="--m:radial-gradient(65% 100% at 50% 0%,#000,transparent 75%)"></span>
       <span class="d-glow" style="--s:560px;--a:.10;left:-200px;top:-220px"></span>
@@ -656,7 +747,7 @@ main .section-head p,main .head-left p,main .sec-head .lead,main .apps-head p,ma
   </section>
 
   <!-- EQUIPAMENTOS: LINHAS DE PRODUTO + VITRINE (8 itens em 4 grupos) -->
-  <section class="section lineup-sec" id="equipamentos" aria-labelledby="lines-title">
+  <section class="bgs section lineup-sec" id="equipamentos" aria-labelledby="lines-title">
     <div class="deco" aria-hidden="true">
       <span class="d-glow" style="--s:780px;--a:.15;right:-280px;top:-240px"></span>
       <span class="d-rings" style="--s:940px;--a:.18;left:-470px;top:34%"></span>
@@ -766,7 +857,7 @@ main .section-head p,main .head-left p,main .sec-head .lead,main .apps-head p,ma
   </section>
 
   <!-- TABELA TÉCNICA -->
-  <section class="section" id="qual-leitor" aria-labelledby="spec-title">
+  <section class="bgw section" id="qual-leitor" aria-labelledby="spec-title">
     <div class="deco" aria-hidden="true">
       <span class="d-grid" style="--m:radial-gradient(60% 75% at 50% 35%,#000,transparent 80%)"></span>
       <span class="d-glow" style="--s:820px;--a:.10;left:50%;top:18%;transform:translateX(-50%)"></span>
@@ -826,7 +917,7 @@ main .section-head p,main .head-left p,main .sec-head .lead,main .apps-head p,ma
   </section>
 
   <!-- APLICAÇÕES -->
-  <section class="section apps" id="aplicacoes" aria-labelledby="apps-title">
+  <section class="bgs section apps" id="aplicacoes" aria-labelledby="apps-title">
     <div class="deco" aria-hidden="true">
       <span class="d-glow" style="--s:680px;--a:.13;left:-240px;top:-140px"></span>
       <span class="d-glow" style="--s:600px;--a:.11;right:-220px;bottom:-220px"></span>
@@ -881,7 +972,7 @@ main .section-head p,main .head-left p,main .sec-head .lead,main .apps-head p,ma
   </section>
 
   <!-- COMO FUNCIONA + DADOS QUE O CLIENTE PODE ENVIAR -->
-  <section class="section" id="como-funciona" aria-labelledby="steps-title">
+  <section class="bgw section" id="como-funciona" aria-labelledby="steps-title">
     <div class="deco" aria-hidden="true">
       <span class="d-grid" style="--m:radial-gradient(50% 70% at 0% 40%,#000,transparent 80%)"></span>
       <span class="d-rings" style="--s:860px;--a:.18;right:-340px;top:20%"></span>
@@ -945,7 +1036,7 @@ main .section-head p,main .head-left p,main .sec-head .lead,main .apps-head p,ma
   </section>
 
   <!-- DIFERENCIAIS -->
-  <section class="section" id="diferenciais" aria-labelledby="dif-title">
+  <section class="bgs section" id="diferenciais" aria-labelledby="dif-title">
     <div class="deco" aria-hidden="true">
       <svg class="dif-lines" viewBox="0 0 1600 900" preserveAspectRatio="none">
         <path d="M1180 170C1340 120 1470 60 1600 0" stroke="rgba(245,164,12,.45)" stroke-width="1.5"/>
@@ -957,31 +1048,12 @@ main .section-head p,main .head-left p,main .sec-head .lead,main .apps-head p,ma
     <div class="wide dif-layout">
       <div class="dif-intro">
         <span class="eyebrow reveal">Especialistas desde 2004</span>
-        <h2 id="dif-title" class="reveal d1">Leitores RFID de<br> fabricação própria,<br> <em>com solução<br> completa</em></h2>
-        <svg class="dif-art reveal d2" viewBox="0 0 540 380" aria-hidden="true">
-          <defs>
-            <linearGradient id="dif-wave" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#f5a40c" stop-opacity=".15"/>
-              <stop offset=".5" stop-color="#f5a40c"/>
-              <stop offset="1" stop-color="#f5a40c" stop-opacity=".15"/>
-            </linearGradient>
-          </defs>
-          <g transform="translate(20 150) rotate(-14)">
-            <rect width="400" height="210" rx="26" fill="rgba(255,255,255,.62)" stroke="#fff" stroke-width="3"/>
-            <rect x="14" y="14" width="372" height="182" rx="18" fill="none" stroke="rgba(22,24,29,.05)" stroke-width="2"/>
-            <path d="M186.7 105H176.7V58.8H150V151.2H123.3V58.8H96.7V151.2H70V58.8H43.3V151.2H23.3M213.3 105H223.3V58.8H250V151.2H276.7V58.8H303.3V151.2H330V58.8H356.7V151.2H376.7" fill="none" stroke="rgba(22,24,29,.11)" stroke-width="12" stroke-linejoin="round"/>
-            <path d="M186.7 105H176.7V58.8H150V151.2H123.3V58.8H96.7V151.2H70V58.8H43.3V151.2H23.3M213.3 105H223.3V58.8H250V151.2H276.7V58.8H303.3V151.2H330V58.8H356.7V151.2H376.7" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="6" stroke-linejoin="round"/>
-            <rect x="187" y="92" width="26" height="26" rx="5" fill="rgba(22,24,29,.14)"/>
-          </g>
-          <g fill="none" stroke="url(#dif-wave)" stroke-linecap="round" style="filter:drop-shadow(0 0 6px rgba(245,164,12,.5))">
-            <path d="M446 111.4A60 60 0 0 1 446 188.6" stroke-width="6"/>
-            <path d="M468.9 92.1A90 90 0 0 1 468.9 207.9" stroke-width="5" opacity=".75"/>
-            <path d="M491.9 72.8A120 120 0 0 1 491.9 227.2" stroke-width="4.5" opacity=".5"/>
-          </g>
-        </svg>
+        <h2 id="dif-title" class="reveal d1">Leitores RFID de fabricação própria, <em>com solução completa</em></h2>
+        <p class="dif-lead reveal d1">Leitores fabricados pela Smartx, com etiquetas e sistema no mesmo projeto.</p>
+        <button type="button" class="btn btn-slave-whats" data-cta="diferenciais-cta">Solicite sua cotação <svg class="ico"><use href="#i-arrow"/></svg></button>
       </div>
       <div class="difs">
-        <div class="dif reveal"><svg class="ico"><use href="#i-factory"/></svg><h3>Fabricação própria</h3><p>Leitores e coletores fabricados pela Smartx.</p></div>
+        <div class="dif featured reveal"><svg class="ico"><use href="#i-factory"/></svg><h3>Fabricação própria</h3><p>Leitores e coletores fabricados pela Smartx.</p></div>
         <div class="dif reveal d1"><svg class="ico"><use href="#i-layers"/></svg><h3>Todos os formatos</h3><p>Mesa, mão, Android, carro e palete.</p></div>
         <div class="dif reveal d2"><svg class="ico"><use href="#i-radar"/></svg><h3>Módulo Radar</h3><p>Localize uma peça perdida no estoque.</p></div>
         <div class="dif reveal"><svg class="ico"><use href="#i-sync"/></svg><h3>Funciona off-line</h3><p>Conta sem rede e sincroniza depois.</p></div>
@@ -990,8 +1062,25 @@ main .section-head p,main .head-left p,main .sec-head .lead,main .apps-head p,ma
     </div>
   </section>
 
+  <!-- FAIXA DE CTA -->
+  <section class="band" aria-labelledby="band-title">
+    <div class="band-card">
+      <div class="deco" aria-hidden="true">
+        <span class="d-rings" style="--s:680px;--c:255,255,255;--a:.28;right:-180px;top:50%;transform:translateY(-50%)"></span>
+        <svg class="d-svg d-tag ink" viewBox="0 0 240 100" style="width:240px;left:42%;top:-36px;transform:rotate(-8deg);--a:.1"><use href="#d-tag"/></svg>
+      </div>
+      <div class="band-in">
+        <div>
+          <h2 id="band-title">Reduza o tempo de contagem</h2>
+          <p>Envie o que vai ler, o uso e o ambiente. A Smartx indica o leitor RFID certo para a sua operação.</p>
+        </div>
+        <button type="button" class="btn btn-slave-whats" data-cta="faixa-cta">Solicite sua cotação <svg class="ico"><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+  </section>
+
   <!-- PERGUNTAS FREQUENTES -->
-  <section class="section faq" id="faq" aria-labelledby="faq-title">
+  <section class="bgw section faq" id="faq" aria-labelledby="faq-title">
     <div class="deco" aria-hidden="true">
       <svg class="d-svg" viewBox="0 0 240 240" style="width:440px;left:-170px;top:36%;--a:.15"><use href="#d-waves"/></svg>
       <span class="d-rings" style="--s:760px;--a:.17;right:-350px;top:-180px"></span>
@@ -1016,25 +1105,8 @@ main .section-head p,main .head-left p,main .sec-head .lead,main .apps-head p,ma
     </div>
   </section>
 
-  <!-- FAIXA DE CTA -->
-  <section class="band" aria-labelledby="band-title">
-    <div class="band-card">
-      <div class="deco" aria-hidden="true">
-        <span class="d-rings" style="--s:680px;--c:255,255,255;--a:.28;right:-180px;top:50%;transform:translateY(-50%)"></span>
-        <svg class="d-svg d-tag ink" viewBox="0 0 240 100" style="width:240px;left:42%;top:-36px;transform:rotate(-8deg);--a:.1"><use href="#d-tag"/></svg>
-      </div>
-      <div class="band-in">
-        <div>
-          <h2 id="band-title">Reduza o tempo de contagem</h2>
-          <p>Envie o que vai ler, o uso e o ambiente. A Smartx indica o leitor RFID certo para a sua operação.</p>
-        </div>
-        <button type="button" class="btn btn-slave-whats" data-cta="faixa-cta">Solicite sua cotação <svg class="ico"><use href="#i-arrow"/></svg></button>
-      </div>
-    </div>
-  </section>
-
   <!-- COTAÇÃO: conversão só pelo shortcode do plugin -->
-  <section class="section" id="cotacao" aria-labelledby="contact-title">
+  <section class="bgs section" id="cotacao" aria-labelledby="contact-title">
     <div class="deco" aria-hidden="true">
       <span class="d-glow" style="--s:820px;--a:.15;right:-160px;top:4%"></span>
       <span class="d-rings" style="--s:920px;--a:.16;right:-380px;top:-120px"></span>
@@ -1046,13 +1118,7 @@ main .section-head p,main .head-left p,main .sec-head .lead,main .apps-head p,ma
         <span class="eyebrow">Cotação</span>
         <div class="head-left"><h2 id="contact-title">Solicite a cotação do seu <em>leitor RFID</em></h2>
         <p>Conte o que vai ler e como é a sua operação. A Smartx indica o equipamento, as etiquetas e a integração.</p></div>
-        <ul class="checks">
-          <li>Leitores UHF de fabricação própria</li>
-          <li>Leitura e gravação de etiquetas</li>
-          <li>Coletores com tela Android</li>
-          <li>Integração com ERP e WMS</li>
-        </ul>
-        <p class="area"><svg class="ico"><use href="#i-pin"/></svg>Atendimento em todo o Brasil · cobertura técnica nacional</p>
+        <ul class="cot-seals" aria-label="Selos de confiança"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Desde 2004 em RFID</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Fabricação própria</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Cobertura técnica nacional</li></ul>
       </div>
       <div class="lead-box reveal d1" id="lead-box">
         <!-- SHORTCODE DO FORMULÁRIO (plugin) -->
