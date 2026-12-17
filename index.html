@@ -638,6 +638,10 @@ main>section.bgw{--sec-bg:#fff}main>section.bgs{--sec-bg:#f5f5f3}
 .logos-featured li{display:grid;place-items:center;height:128px;padding:0 18px;border:1px solid #e6e7ea;border-radius:16px;background:#fff;box-shadow:0 18px 34px -26px rgba(14,16,19,.32)}
 .logos-featured img{display:block;width:auto;height:var(--h);max-width:100%;object-fit:contain}
 @media (max-width:640px){.logos-featured{grid-template-columns:1fr;gap:10px;margin-bottom:12px}.logos-featured li{height:76px}.logos-featured img{height:calc(var(--h) * .72)}}
+/* ===== Rodapé com site e contato (17/12/2026): em uma linha a partir de 1300px; entre 1024 e 1299px quebra centralizado ===== */
+.foot .foot-contact a{white-space:nowrap}
+@media (min-width:1024px){.foot>*{flex:none;white-space:nowrap}}
+@media (min-width:1024px) and (max-width:1299px){.foot{flex-wrap:wrap;justify-content:center!important;column-gap:28px!important;row-gap:8px!important}}
 </style>
 </head>
 <body>
@@ -687,7 +691,7 @@ main>section.bgw{--sec-bg:#fff}main>section.bgs{--sec-bg:#f5f5f3}
 <header class="site-header" data-header>
   <span class="head-line" aria-hidden="true"></span>
   <div class="head">
-    <a class="head-logo" href="#topo" aria-label="Smartx — início"><img src="assets/logo-smartx-preto.webp" alt="Smartx" width="744" height="119" fetchpriority="low"></a>
+    <a class="head-logo" href="https://www.smartx.com.br/" target="_blank" rel="noopener" aria-label="Site da Smartx (abre em nova aba)"><img src="assets/logo-smartx-preto.webp" alt="Smartx" width="744" height="119" fetchpriority="low"></a>
     <span class="head-tag"><span class="head-seal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Pads, leitores e coletores RFID</span>
     <button type="button" class="btn-head btn-slave-whats" data-cta="header-cta"><span class="m">Cotação</span><span class="d">Solicite sua cotação</span></button>
   </div>
@@ -731,9 +735,9 @@ main>section.bgw{--sec-bg:#fff}main>section.bgs{--sec-bg:#f5f5f3}
           <img src="assets/hero-xc72-transparente.webp" alt="Coletor RFID UHF XC72 Smartx, com tela Android e gatilho" width="993" height="1000" fetchpriority="high">
         </div>
         <ul class="hero-models" aria-label="Alguns modelos">
-          <li><button type="button" class="btn-slave-whats" data-cta="hero-modelo-xpad" data-produto="X Pad"><img src="assets/leitores/x-pad-transparente.webp" alt="" width="400" height="400">X&nbsp;Pad</button></li>
-          <li><button type="button" class="btn-slave-whats" data-cta="hero-modelo-xr6" data-produto="XR6 Sled"><img src="assets/leitores/xr6-sled-transparente.webp" alt="" width="400" height="400">XR6&nbsp;Sled</button></li>
-          <li><button type="button" class="btn-slave-whats" data-cta="hero-modelo-x1128" data-produto="X1128 Sled"><img src="assets/leitores/x1128-sled-transparente.webp" alt="" width="400" height="400">X1128&nbsp;Sled</button></li>
+          <li><button type="button" class="btn-slave-whats" data-cta="hero-modelo-xpad" data-produto="X Pad"><img src="assets/leitores/x-pad-transparente.webp" alt="Pad de mesa RFID X Pad" width="400" height="400">X&nbsp;Pad</button></li>
+          <li><button type="button" class="btn-slave-whats" data-cta="hero-modelo-xr6" data-produto="XR6 Sled"><img src="assets/leitores/xr6-sled-transparente.webp" alt="Leitor RFID portátil XR6 Sled" width="400" height="400">XR6&nbsp;Sled</button></li>
+          <li><button type="button" class="btn-slave-whats" data-cta="hero-modelo-x1128" data-produto="X1128 Sled"><img src="assets/leitores/x1128-sled-transparente.webp" alt="Leitor RFID portátil X1128 Sled" width="400" height="400">X1128&nbsp;Sled</button></li>
         </ul>
       </div>
         <aside class="hero-chat" aria-label="Atendimento">
@@ -879,7 +883,7 @@ main>section.bgw{--sec-bg:#fff}main>section.bgs{--sec-bg:#f5f5f3}
           <div class="group-info">
             <span class="chip">Armazém</span>
             <h3 id="g4-title">Leitura de grandes áreas</h3>
-            <p>Read Car e Pallet Reader para áreas de armazenagem e cargas paletizadas.</p>
+            <p>Read Car e Pallet Reader: leitores RFID de longo alcance para armazéns e paletes. Alcance e configuração sob consulta.</p>
             <ul class="checks"><li>Coleta em movimento</li><li>Paletes inteiros</li><li>Áreas de armazenagem</li></ul>
             <button type="button" class="btn btn-sm btn-line btn-slave-whats" data-cta="linhas-grandes-areas" data-produto="Read Car e Pallet Reader">Falar com especialista <svg class="ico"><use href="#i-arrow"/></svg></button>
           </div>
@@ -978,7 +982,7 @@ main>section.bgw{--sec-bg:#fff}main>section.bgs{--sec-bg:#f5f5f3}
           <div class="app-body">
             <div class="app-num"><svg class="ico"><use href="#i-stack"/></svg><span>01</span></div>
             <h3>Inventário de estoque</h3>
-            <p>Conte o estoque andando entre as prateleiras e compare com o sistema.</p>
+            <p>Contagem de estoque com RFID: conte o estoque andando entre as prateleiras e compare com o sistema.</p>
             <p class="uses">raquete, coletores com e sem tela</p>
           </div>
         </article>
@@ -1062,7 +1066,7 @@ main>section.bgw{--sec-bg:#fff}main>section.bgs{--sec-bg:#f5f5f3}
       <div class="section-head reveal">
         <span class="eyebrow">Segmentos</span>
         <h2 id="seg-title">Leitor RFID para empresas, <em>da indústria à loja</em></h2>
-        <p>Leitor RFID industrial e coletores para operações que contam, conferem e localizam itens com frequência.</p>
+        <p>Leitor RFID industrial e coletores para operações que contam, conferem e localizam itens com frequência, incluindo leitor RFID para logística, centros de distribuição e operadores logísticos.</p>
       </div>
       <ul class="segs reveal">
         <li><svg class="ico"><use href="#i-building"/></svg>Centros de distribuição</li>
@@ -1160,7 +1164,7 @@ main>section.bgw{--sec-bg:#fff}main>section.bgs{--sec-bg:#f5f5f3}
       <div class="contact-copy reveal">
         <span class="eyebrow">Cotação</span>
         <div class="head-left"><h2 id="contact-title">Solicite a cotação do seu <em>leitor RFID</em></h2>
-        <p>Conte o que vai ler e como é a sua operação. A Smartx indica o equipamento, as etiquetas e a integração.</p></div>
+        <p>Para comprar coletor ou leitor RFID, conte o que vai ler e como é a sua operação. A Smartx indica o equipamento, as etiquetas e a integração.</p></div>
         <div class="cot-actions"><button type="button" class="btn btn-dark btn-slave-whats" data-cta="cotacao-cta">Falar com especialista <svg class="ico"><use href="#i-arrow"/></svg></button></div>
         <ul class="cot-seals" aria-label="Selos de confiança"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Desde 2004 em RFID</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Fabricação própria</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Cobertura técnica nacional</li></ul>
       </div>
@@ -1174,8 +1178,9 @@ main>section.bgw{--sec-bg:#fff}main>section.bgs{--sec-bg:#f5f5f3}
 
 <footer class="site-footer">
   <div class="foot">
-    <p>© <span id="ano">2026</span> Smartx. Todos os direitos reservados.</p>
+    <p>© <span id="ano">2026</span> Smartx · <a href="https://www.smartx.com.br/" target="_blank" rel="noopener">smartx.com.br</a></p>
     <address><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span>R. Gastão da Cunha, 49 - Vila Paulista, São Paulo - SP, <span class="nw">04361-090</span></span></address>
+    <p class="foot-contact"><a href="tel:+551150348111">(11) 5034-8111</a> · <a href="mailto:smartx@smartx.com.br">smartx@smartx.com.br</a></p>
     <p><a href="https://www.smartx.com.br/politica-de-privacidade" data-privacy target="_blank" rel="noopener noreferrer">Política de privacidade</a></p>
     <p>Desenvolvido por <a href="https://b2marketingindustrial.com.br" target="_blank" rel="noopener noreferrer">B2 Marketing Industrial</a></p>
   </div>
