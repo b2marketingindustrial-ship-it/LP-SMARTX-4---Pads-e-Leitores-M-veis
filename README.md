@@ -10,7 +10,7 @@ URL final: `https://lp.smartx.com.br/leitores-rfid` (canonical, sitemap e robots
 
 `index.html`: página única e autocontida (HTML, CSS e JS inline). Única dependência externa: Google Fonts (Plus Jakarta Sans). Sem menu de navegação, sem botão de WhatsApp e sem formulário próprio. Header, slots de shortcode, CTAs e rodapé seguem o padrão B2 (LP-STARTER-B2 v2.8).
 
-Seções: topo (H1 + selos; coletor com fundo transparente e ondas RFID em SVG; 3 modelos) · números e logos de clientes (carrossel) · equipamentos (4 linhas com os 8 modelos) · tabela "qual leitor usar" (8) · frase de autoridade + custos da contagem manual · aplicações (4) · como funciona (4 passos) + dados que o cliente pode enviar (6) · segmentos (8) · diferenciais (5) · perguntas frequentes (8, com FAQPage no JSON-LD) · faixa de CTA · cotação.
+Seções: topo (H1 + selos; coletor com fundo transparente e ondas RFID em SVG; 3 modelos) · números e logos de clientes (carrossel) · equipamentos (4 linhas com os 8 modelos) · tabela "qual leitor usar" (8) · frase de autoridade + custos da contagem manual · aplicações (4) · como funciona (4 passos) + dados que o cliente pode enviar (6) · segmentos (8) · diferenciais (5) · perguntas frequentes (9, com FAQPage no JSON-LD) · faixa de CTA · cotação.
 
 ## Oferta (8 itens em 4 grupos)
 
@@ -22,6 +22,17 @@ Seções: topo (H1 + selos; coletor com fundo transparente e ondas RFID em SVG; 
 | Grandes áreas | Read Car · Pallet Reader | `read-car.webp`, `pallet-reader.webp` |
 
 Nomes dos anúncios: X Pad = Leitor de Mesa Pad UHF · Read Car = Hunter Car · Pallet Reader = Leitor Pallet. Fotos tiradas do site smartx.com.br e recortadas em 800×800 com fundo branco.
+
+## Topo (revisão de 17/12/2026)
+
+- Foto principal: **XC72** (antes era o X1128). Como a antena do XC72 fica à direita, as ondas RFID em SVG foram espelhadas para esse lado e a sombra foi levada para baixo do cabo (bloco "Topo com o XC72" no fim do CSS).
+- Atalhos de modelo: X Pad · **XR6 Sled** (no lugar da Raquete) · **X1128 Sled** (no lugar do XC72, que virou a foto principal). Fotos do XR6 e do XC72 tiradas do site em 1400px.
+- A Raquete continua nos cards de equipamentos e na tabela; saiu só do topo.
+
+## Clientes em destaque e FAQ (revisão de 17/12/2026, LPs 2, 3, 4 e 5)
+
+- **Riachuelo, Renner e Havan** ficam numa fileira fixa de 3 cartões maiores (`.logos-featured`), logo abaixo de "Empresas que confiam na Smartx" e antes do carrossel, que segue com os demais logos. A altura de cada logo é ajustada por `--h` no próprio `<img>` para os três terem o mesmo peso visual. No celular, os 3 cartões ficam um embaixo do outro. CSS no bloco "Clientes em destaque" no fim do `<style>`.
+- **"O que é RFID?"** é a primeira pergunta do FAQ, também no FAQPage do JSON-LD.
 
 ## Padrão B2 (igual nas 5 LPs da Smartx)
 
@@ -51,7 +62,7 @@ Nomes dos anúncios: X Pad = Leitor de Mesa Pad UHF · Read Car = Hunter Car · 
 
 ## Rastreamento (`data-cta`, para configurar no GTM/GA4)
 
-`header-cta` · `hero-primary` · `hero-secondary` · `hero-modelo-xpad` · `hero-modelo-raquete` · `hero-modelo-xc72` · `linhas-xpad` · `linhas-leitores-mao` · `linhas-coletores` · `linhas-grandes-areas` · `especificacoes-cta` · `processo-cta` · `faixa-cta` · `cotacao-cta` (botão "Falar com especialista" da cotação)
+`header-cta` · `hero-primary` · `hero-secondary` · `hero-modelo-xpad` · `hero-modelo-xr6` · `hero-modelo-x1128` · `linhas-xpad` · `linhas-leitores-mao` · `linhas-coletores` · `linhas-grandes-areas` · `especificacoes-cta` · `processo-cta` · `faixa-cta` · `cotacao-cta` (botão "Falar com especialista" da cotação)
 
 ## Configuração (bloco `CONFIG` no `<script>` final)
 
@@ -68,7 +79,7 @@ Tokens **provisórios** (grafite + âmbar do "X" do logo) no `:root`, iguais aos
 | Arquivo | Onde | Situação |
 |---|---|---|
 | `aplicacao-inventario-estoque.webp`, `aplicacao-inventario-patrimonial.webp`, `aplicacao-localizacao.webp`, `aplicacao-gravacao.webp` (1200×900) | cards de aplicação | **pendentes** — entram sozinhas quando o arquivo existir em `assets/`; suba as 4 juntas para os cards ficarem iguais |
-| Topo | `hero-coletor-rfid-transparente.webp` e `leitores/*-transparente.webp` | fotos do site com o fundo branco removido (para o fundo escuro do topo) |
+| Topo | `hero-xc72-transparente.webp` e `leitores/*-transparente.webp` | fotos do site com o fundo branco removido (para o fundo escuro do topo) |
 
 ## Pendências
 
